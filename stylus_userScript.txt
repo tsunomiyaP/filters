@@ -51,7 +51,8 @@
   form[aria-label="検索" i] > div > div.r-sdzlij
   { border-bottom-left-radius: 0px !important; border-bottom-right-radius: 0px !important; border-top-left-radius: 0px !important; border-top-right-radius: 0px !important; }
 
-  div[data-testid="cellInnerDiv" i] div:has(> div[data-testid="Tweet-User-Avatar" i]),
+  div[data-testid="cellInnerDiv" i] div:has(> div[data-testid="Tweet-User-Avatar" i])
+  { display: none !important; }
   a[href*="/grok.com/" i], div[data-testid="GrokDrawer" i], button[aria-label*="Grok" i], aside[aria-label="Grok" i], aside[aria-label*="Premium" i], button[aria-label="プロフィールの要約" i], button[aria-label="チャット" i],
   img[src*="twimg.com/emoji" i],
   div[aria-label="トレンド" i] > div > div:not(:has(form[aria-label="検索" i])),
