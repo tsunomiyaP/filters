@@ -56,6 +56,7 @@
   a[href*="/grok.com/" i], div[data-testid="GrokDrawer" i], button[aria-label*="Grok" i], aside[aria-label="Grok" i], aside[aria-label*="Premium" i], button[aria-label="プロフィールの要約" i], button[aria-label="チャット" i],
   img[src*="twimg.com/emoji" i],
   div[aria-label="トレンド" i] > div > div:not(:has(form[aria-label="検索" i])),
+  div[aria-label*="ホーム" i] div[class="css-g5y9jx r-14lw9ot r-184en5c" i],
   nav[role="navigation" i] > a[href$="/i/grok" i],
   div[role="dialog" i] div:has(> a[href$="/i/grok" i]),
   nav[role="navigation" i] > a[href$="/communities" i],
