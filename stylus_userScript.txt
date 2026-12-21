@@ -54,7 +54,7 @@
   div[data-testid="cellInnerDiv" i] div:has(> div[data-testid="Tweet-User-Avatar" i]),
   div[aria-label*="タイムライン" i] > div[class="css-g5y9jx r-14lw9ot r-184en5c" i] > div[class="css-g5y9jx" i] > div[class="css-g5y9jx r-1h8ys4a" i]
   { display: none !important; transition-duration: 0s !important; animation-duration: 0s !important; }
-  
+
   a[href*="/grok.com/" i], div[data-testid="GrokDrawer" i], button[aria-label*="Grok" i], aside[aria-label="Grok" i], aside[aria-label*="Premium" i], button[aria-label="プロフィールの要約" i], button[aria-label="チャット" i],
   div[aria-label="トレンド" i] > div > div:not(:has(form[aria-label="検索" i])),
   img[src*="twimg.com/emoji" i],
