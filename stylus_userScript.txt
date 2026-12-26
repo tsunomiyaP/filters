@@ -46,6 +46,8 @@
   { box-shadow: none !important; text-shadow: none !important; transition-duration: 0.5s !important; animation-duration: 0.5s !important; }
   div[data-testid="cellInnerDiv" i] .r-1867qdf
   { border-radius: 0px !important; }
+  div[data-testid="cellInnerDiv" i]:has(:is([data-testid="placementTracking" i] , div[data-testid="tweet" i] div[data-testid="card.spineClickTarget" i] a[href*="campaign" i]))
+  { display: none !important; }
   form[aria-label="検索" i] > div > div.r-sdzlij
   { border-bottom-left-radius: 0px !important; border-bottom-right-radius: 0px !important; border-top-left-radius: 0px !important; border-top-right-radius: 0px !important; }
 
