@@ -7,6 +7,7 @@
 ==/UserStyle== */
 
 @-moz-document domain("www.youtube.com"), domain("m.youtube.com") {
+
   div[id="masthead-ad" i]:has(ytd-ad-slot-renderer),
   :is(yt-tab-shape[tab-title="ホーム" i][role="tab" i], yt-tab-shape[tab-title="ショート" i][role="tab" i], div.tabGroupShapeSlider),
   :is([page-subtype="home" i], [page-subtype="subscriptions" i], [page-subtype="channels" i]) :is(ytd-rich-grid-renderer, ytd-item-section-renderer) :is(:is(ytd-rich-item-renderer, ytd-rich-section-renderer):has(:is(ytd-ad-slot-renderer, ytd-chips-shelf-with-video-shelf-renderer, a[href*="/shorts/" i], a[href*="&start_radio=" i], a[href*="&list=" i], ytd-rich-shelf-renderer)), ytd-statement-banner-renderer, ytd-channel-video-player-renderer, ytd-channel-featured-content-renderer),
@@ -40,10 +41,11 @@
 }
 
 @-moz-document domain("x.com") {
+
   *
   { filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-  *
-  { box-shadow: none !important; text-shadow: none !important; transition-duration: 0.5s !important; animation-duration: 0.5s !important; }
+  *, *::before, *::after
+  { box-shadow: none !important; text-shadow: none !important; transition-duration: 0.01s !important; animation-duration: 0.01s !important; }
   div[data-testid="cellInnerDiv" i] .r-1867qdf
   { border-radius: 0px !important; }
   div[data-testid="cellInnerDiv" i]:has(:is([data-testid="placementTracking" i] , div[data-testid="tweet" i] div[data-testid="card.spineClickTarget" i] a[href*="campaign" i]))
