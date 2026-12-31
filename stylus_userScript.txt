@@ -1,8 +1,8 @@
 /* ==UserStyle==
-@name           style-MY
+@name           MY-UserStylus-DOM
 @namespace      github.com/openstyles/stylus
-@version        1.0.0
-@description    A new userstyle
+@version        2.0.0
+@description    AI generation Twitter(x.com) & youtube DOM remover
 @author         My
 ==/UserStyle== */
 
@@ -40,71 +40,207 @@
 	{ display: none !important; }
 }
 
-@-moz-document domain("x.com") {
-/* twitter user css stylus */
-  header[role="banner" i], [data-testid="TopNavBar" i], [role="dialog" i], [aria-modal="true" i], [role="menu" i], [role="listbox" i]
-  { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; }
-  [data-testid="tweet" i], [role="button" i]
-  { transition: none !important; animation: none !important; }
+@-moz-document domain("twitter.com"), domain("x.com") {
+/* twitter(x.com) user css stylus */
 
-  [data-testid="tweet" i]
-  { overflow-anchor: auto !important; transform: translateZ(0) !important; }
-  [data-testid="tweetPhoto" i], [data-testid="tweetPhoto" i] img, [data-testid="videoPlayer" i], [data-testid="card.wrapper" i]
-  { max-height: 80vh !important; }
+/* ========================================================================
+1. 視覚エフェクト・アニメーション無効化（描画負荷軽減）
+======================================================================== */
+  :is(
+    header[role="banner" i],
+    [data-testid="TopNavBar" i],
+    [role="dialog" i],
+    [aria-modal="true" i],
+    [role="menu" i],
+    [role="listbox" i]
+  ) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
 
-  div[data-testid="cellInnerDiv" i] .r-1867qdf
-  { border-radius: 0px !important; }
-  div[data-testid="cellInnerDiv" i]:has(article div[data-testid="User-Name" i] + div svg + div button[data-testid="caret" i]), div[data-testid="cellInnerDiv" i]:has(article a[href*="twclid=" i])
-  { display: none !important; }
-  form[aria-label="検索" i] > div > div.r-sdzlij
-  { border-bottom-left-radius: 0px !important; border-bottom-right-radius: 0px !important; border-top-left-radius: 0px !important; border-top-right-radius: 0px !important; }
+  :is(
+    [data-testid="tweet" i],
+    li[data-key^="tweet-" i],
+    div[data-testid="cellInnerDiv" i],
+    [role="button" i],
+    a[role="link" i]
+  ) {
+    transition: none !important;
+    transition-duration: 0s !important;
+    animation: none !important;
+    animation-duration: 0s !important;
+  }
 
-  div[data-testid="cellInnerDiv" i] div:has(> div[data-testid="Tweet-User-Avatar" i]),
-  div[aria-label*="タイムライン" i] > div[class="css-g5y9jx r-14lw9ot r-184en5c" i] > div[class="css-g5y9jx" i] > div[class="css-g5y9jx r-1h8ys4a" i]
-  { display: none !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+/* ========================================================================
+2. 角丸のフラット化（クラス名非依存・構造ベース）
+======================================================================== */
+  :is(
+    li[data-key^="tweet-" i],
+    li[data-key^="tweet-" i] > div,
+    article[data-testid="tweet" i],
+    [data-testid="tweetPhoto" i],
+    [data-testid="card.wrapper" i],
+    form[role="search" i],
+    form[role="search" i] > div,
+    form[role="search" i] input,
+    [role="search" i],
+    [role="search" i] > div,
+    [role="search" i] input
+  ) {
+    border-radius: 0 !important;
+  }
 
-  a[href*="/grok.com/" i], div[data-testid="GrokDrawer" i], button[aria-label*="Grok" i], aside[aria-label="Grok" i], aside[aria-label*="Premium" i], button[aria-label="プロフィールの要約" i], button[aria-label="チャット" i],
-  div[aria-label="トレンド" i] > div > div:not(:has(form[aria-label="検索" i])),
-  img[src*="twimg.com/emoji" i],
-  div[data-testid="TopNavBar" i] a[href="/i/premium_sign_up" i],
-  nav[role="navigation" i] > a[href$="/i/grok" i],
-  div[role="dialog" i] div:has(> a[href$="/i/grok" i]),
-  nav[role="navigation" i] > a[href$="/communities" i],
-  div[role="dialog" i] div:has(> a[href$="/communities" i]),
-  nav[role="navigation" i] > a[href$="/i/premium_sign_up" i],
-  div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i]),
-  nav[role="navigation" i] > a[href$="/i/verified-orgs-signup" i],
-  div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i]),
-  nav[role="navigation" i] > a[href$="/jobs" i],
-  div[role="dialog" i] div:has(> a[href$="/jobs" i]),
-  nav[role="navigation" i] > a[href$="/i/jf/creators/studio" i],
-  div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i]),
-  nav[role="navigation" i] > a[href$="/i/chat" i],
-  div[role="dialog" i] div:has(> a[href$="/i/chat" i]),
-  nav[role="navigation" i] > a[href$="/i/monetization" i],
-  div[role="dialog" i] div:has(> a[href$="/i/monetization" i]),
-  nav[role="navigation" i] > a[href$="/i/connect_people" i],
-  div[role="dialog" i] div:has(> a[href$="/i/connect_people" i]),
-  nav[role="navigation" i] > a[href*="/i/calls" i],
-  div[role="dialog" i] div:has(> a[href*="/i/calls" i]),
-  nav[role="navigation" i] > a[href*="/compose/articles" i],
-  div[role="dialog" i] div:has(> a[href*="/compose/articles" i]),
-  div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/premium_sign_up" i],
-  div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i]),
-  div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/verified-orgs-signup" i],
-  div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i]),
-  div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/jf/creators/studio" i],
-  div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i]),
-  div[role="menu" i] div[data-testid="Dropdown" i] a[href*="ads.x.com/" i],
-  div[role="dialog" i] div:has(> a[href*="ads.x.com/" i]),
-  header[role="banner" i] div:has(> div > button[aria-label="アカウントメニュー" i]),
-  div:is([aria-label^="タイムライン: " i]:not(:is([aria-label*="通知" i], [aria-label*="フォロー" i], [aria-label*="フォロワー" i], [aria-label*="ミュート" i], [aria-label*="ブロック" i], [aria-label*="リスト" i])), [aria-label$="さんのポスト" i]) > div > div[data-testid="cellInnerDiv" i]:not(:has(:is(article[data-testid="tweet" i], div[data-testid="trend" i], li[role="listitem" i]))),
-  div[aria-label="ホームタイムライン" i] > div:has(div[role="presentation" i] > a[href$="/for_you" i][aria-selected="true" i]) ~ div:has(div[aria-label="タイムライン: 話題を検索" i]),
-  div#react-root > div > div > div#layers:has(div[role="presentation" i] > a[href$="/for_you" i][aria-selected="true" i]) ~ div[dir="ltr" i]:has(div[aria-label="タイムライン: 話題を検索" i]),
-  div[aria-label="ホームタイムライン" i] > div div[role="presentation" i] > a[href$="/news" i],
-  div[aria-label="ホームタイムライン" i] > div div[role="presentation" i] > a[href$="/sports" i],
-  div[aria-label="ホームタイムライン" i] > div div[role="presentation" i] > a[href$="/entertainment" i],
-  nav[role="navigation" i] > a[href$="/i/grok" i], div[role="dialog" i] div:has(> a[href$="/i/grok" i]), nav[role="navigation" i] > a[href$="/communities" i], div[role="dialog" i] div:has(> a[href$="/communities" i]), nav[role="navigation" i] > a[href$="/i/premium_sign_up" i], div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i]), nav[role="navigation" i] > a[href$="/i/verified-orgs-signup" i], div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i]), nav[role="navigation" i] > a[href$="/jobs" i], div[role="dialog" i] div:has(> a[href$="/jobs" i]), nav[role="navigation" i] > a[href$="/i/jf/creators/studio" i], div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i]), nav[role="navigation" i] > a[href$="/i/chat" i], div[role="dialog" i] div:has(> a[href$="/i/chat" i]), nav[role="navigation" i] > a[href$="/i/monetization" i], div[role="dialog" i] div:has(> a[href$="/i/monetization" i]), nav[role="navigation" i] > a[href$="/i/connect_people" i], div[role="dialog" i] div:has(> a[href$="/i/connect_people" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/premium_sign_up" i], div[role="dialog" i] div:has(> a[href$="/i/premium_sign_up" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/verified-orgs-signup" i], div[role="dialog" i] div:has(> a[href$="/i/verified-orgs-signup" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href$="/i/jf/creators/studio" i], div[role="dialog" i] div:has(> a[href$="/i/jf/creators/studio" i]), div[role="menu" i] div[data-testid="Dropdown" i] a[href*="ads.x.com/" i], div[role="dialog" i] div:has(> a[href*="ads.x.com/" i]),
-  div[data-testid="cellInnerDiv" i]:has(span[data-testid="socialContext" i])
-  { height: 0px !important; min-height: 0px !important; max-height: 0px !important; overflow: hidden !important; padding-top: 0px !important; padding-bottom: 0px !important; margin-top: 0px !important; margin-bottom: 0px !important; border: none !important; visibility: hidden !important; }
+/* ========================================================================
+3. 広告・プロモーションリンク（twclid）の非表示
+======================================================================== */
+  :is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has(
+    :is(
+      a[href*="twclid=" i],
+      [data-testid="placementTracking" i]
+    )
+  ) {
+    display: none !important;
+  }
+
+/* ========================================================================
+4. 不要なナビゲーション・Grok・課金導線・絵文字画像の非表示
+======================================================================== */
+  :is(
+    a[href*="/grok.com/" i],
+    a[href$="/i/grok" i],
+    a[href$="/communities" i],
+    a[href$="/i/premium_sign_up" i],
+    a[href*="/i/verified-orgs" i],
+    a[href*="business" i]:is(a, [role="menuitem" i]),
+    a[href$="/jobs" i],
+    a[href$="/i/jf/creators/studio" i],
+    a[href$="/i/chat" i],
+    a[href$="/i/monetization" i],
+    a[href$="/i/connect_people" i],
+    a[href*="/i/calls" i],
+    a[href*="/compose/articles" i],
+    a[href*="/i/spaces" i],
+    a[href*="/spaces/" i],
+    a[href*="ads.x.com/" i],
+    [data-testid="GrokDrawer" i],
+    [data-testid*="Space" i][role="menuitem" i],
+    [aria-label*="スペース" i]:is(a, button, [role="menuitem" i]),
+    [aria-label*="Space" i]:is(a, button, [role="menuitem" i]),
+    [aria-label*="ビジネス" i]:is(a, button, [role="menuitem" i], div[role="menuitem" i]),
+    [aria-label*="Business" i]:is(a, button, [role="menuitem" i], div[role="menuitem" i]),
+    aside[aria-label="Grok" i],
+    aside[aria-label*="Premium" i],
+    img[src*="twimg.com/emoji" i]
+  ) {
+    display: none !important;
+  }
+
+  /* ナビゲーションやダイアログ内で不要リンクを包む行・コンテナごと潰す場合 */
+  :is(nav[role="navigation" i], [role="menu" i], [role="dialog" i])
+    :is(
+      div:has(> a[href$="/i/grok" i]),
+      div:has(> a[href$="/communities" i]),
+      div:has(> a[href$="/i/premium_sign_up" i]),
+      div:has(> a[href*="/i/verified-orgs" i]),
+      div:has(> a[href*="business" i]),
+      div:has(> a[href$="/jobs" i]),
+      div:has(> a[href$="/i/jf/creators/studio" i]),
+      div:has(> a[href$="/i/chat" i]),
+      div:has(> a[href$="/i/monetization" i]),
+      div:has(> a[href$="/i/connect_people" i]),
+      div:has(> a[href*="/i/calls" i]),
+      div:has(> a[href*="/compose/articles" i]),
+      div:has(> a[href*="/i/spaces" i]),
+      div:has(> a[href*="/spaces/" i]),
+      div:has(> a[href*="ads.x.com/" i]),
+      div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="スペース" i]),
+      div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="ビジネス" i]),
+      div:has(> :is(a, button, div)[role="menuitem" i][aria-label*="Business" i])
+    ) {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border: none !important;
+    visibility: hidden !important;
+  }
+
+/* ========================================================================
+5. 左サイドバーを残したまま、右のサイドバー / aside を非表示にし、検索ボックスのみ残す
+======================================================================== */
+  :is(
+    [data-testid="sidebarColumn" i],
+    aside
+  ):not(:is(
+    header[role="banner" i],
+    header[role="banner" i] *,
+    nav[role="navigation" i],
+    nav[role="navigation" i] *
+  )):not(:has(:is(
+    form[role="search" i],
+    [role="search" i],
+    input[type="search" i],
+    [data-testid="SearchBox_Search_Input" i]
+  ))) {
+    display: none !important;
+  }
+
+  /* 右サイドバー内で検索ボックスを含むブロックの「後ろに続く兄弟要素」をすべて非表示 */
+  :is(
+    [data-testid="sidebarColumn" i],
+    aside
+  ):not(:is(
+    header[role="banner" i],
+    header[role="banner" i] *,
+    nav[role="navigation" i],
+    nav[role="navigation" i] *
+  )) :is(div, section):has(:is(
+    form[role="search" i],
+    [role="search" i],
+    input[type="search" i],
+    [data-testid="SearchBox_Search_Input" i]
+  )) ~ :is(div, section, aside, nav, footer) {
+    display: none !important;
+  }
+
+/* ========================================================================
+6. ソーシャルコンテキスト（「〜さんがフォローしています」等）の非表示
+======================================================================== */
+  :is(li[data-key^="tweet-" i], div[data-testid="cellInnerDiv" i]):has(
+    [data-testid="socialContext" i]
+  ) {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border: none !important;
+    visibility: hidden !important;
+  }
+
+/* ========================================================================
+7. 広告の非表示
+======================================================================== */
+  li[data-key^="promoted-tweet-" i]
+  {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border: none !important;
+    visibility: hidden !important;
+  }
 }
