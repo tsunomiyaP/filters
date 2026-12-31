@@ -74,22 +74,39 @@
   }
 
 /* ========================================================================
-2. 角丸のフラット化（クラス名非依存・構造ベース）
+2. 角丸のフラット化（クラス名非依存・構造ベース強化）
 ======================================================================== */
   :is(
     li[data-key^="tweet-" i],
-    li[data-key^="tweet-" i] > div,
+    li[data-key^="tweet-" i] *,
     article[data-testid="tweet" i],
+    article[data-testid="tweet" i] *,
     [data-testid="tweetPhoto" i],
+    [data-testid="tweetPhoto" i] *,
     [data-testid="card.wrapper" i],
+    [data-testid="card.wrapper" i] *,
+    [data-testid="videoPlayer" i],
+    [data-testid="videoPlayer" i] *,
+    [data-testid="UserAvatar-Container-unknown" i],
+    [data-testid*="UserAvatar" i],
+    [data-testid*="UserAvatar" i] *,
     form[role="search" i],
-    form[role="search" i] > div,
-    form[role="search" i] input,
+    form[role="search" i] *,
     [role="search" i],
-    [role="search" i] > div,
-    [role="search" i] input
+    [role="search" i] *,
+    [data-testid="SearchBox_Search_Input" i],
+    [role="dialog" i],
+    [role="dialog" i] *,
+    [role="menu" i],
+    [role="menu" i] *,
+    [role="button" i],
+    button
   ) {
     border-radius: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
   }
 
 /* ========================================================================
@@ -216,9 +233,9 @@
   }
 
 /* ========================================================================
-6. 広告, 会話の「もっと見つける」の非表示
+6. 広告, 会話の「もっと見つける」, インラインプロンプト、Grok の非表示
 ======================================================================== */
-  li[data-key^="promoted-tweet-" i], li[data-key^="tweetdetailrelatedtweets" i]
+  li[data-key^="promoted-tweet-" i], li[data-key^="tweetdetailrelatedtweets" i], div[data-media-upload-dropzone], div[data-slot="xds-dock-window" i]:has(> button[aria-label*="grok" i]), div[class*="@container" i] button[aria-label="このポストを説明する" i]
   {
     height: 0 !important;
     min-height: 0 !important;
